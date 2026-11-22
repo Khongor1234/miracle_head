@@ -3,6 +3,12 @@
   "regions": [
     "hnd1"
   ],
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "0 0 * * *"
+    }
+  ],
   "functions": {
     "backend/main.py": {
       "maxDuration": 300,

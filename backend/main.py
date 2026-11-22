@@ -24,6 +24,7 @@ from .counseling import (
 )
 from .llm import LLMError
 from .stream import counseling_events, new_client_message
+from .supabase_store import StorageError
 from .visitor import require_visitor_id
 
 # The schema pages sit outside the password dependency, so hide them in the cloud.
@@ -44,6 +45,8 @@ MAX_PERSONA_LENGTH = 2000
 DEFAULT_REVIEW_ROUNDS = 2
 MIN_REVIEW_ROUNDS = 1
 MAX_REVIEW_ROUNDS = 5
+# No real visitor has this id, so the keepalive read always returns an empty list.
+KEEPALIVE_OWNER_ID = "keepalive-cron"
 
 
 class AgentRequest(BaseModel):
@@ -120,6 +123,16 @@ def conversation_review_rounds(conversation: dict) -> int:
 @app.get("/")
 async def root():
     return {"status": "ok", "service": "Counseling Dialogue API"}
+
+
+@app.get("/api/keepalive")
+async def keepalive():
+    """Daily Vercel cron target: one tiny Supabase read so the free project is not paused for inactivity."""
+    try:
+        await asyncio.to_thread(storage.list_conversations, KEEPALIVE_OWNER_ID)
+    except StorageError:
+        raise HTTPException(status_code=503, detail="Storage is unreachable.")
+    return {"status": "ok"}
 
 
 @app.get("/api/settings")
