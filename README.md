@@ -1,4 +1,6 @@
-# Miracle Head — AI emotional counseling / AI感情カウンセリング
+# Miracle Head — 話し合うAIカウンセリング / AI counseling that talks it through
+
+<p align="center"><sub>AI感情カウンセリング · AI emotional counseling</sub></p>
 
 **[日本語](#日本語) | [English](#english) | [Technical reference](#technical-reference)**
 
