@@ -3,6 +3,10 @@
 **[日本語](#日本語) | [English](#english) | [Technical reference](#technical-reference)**
 
 <p align="center">
+  <img src="assets/story.gif" alt="Why I made it: a friend who easily feels low said ChatGPT's answers did not reach their heart, so I built an AI where five emotions talk it through / 友だちが「ChatGPTは心に響かない」と言ったので、5つの感情が話し合うAIを作った" width="70%">
+</p>
+
+<p align="center">
   <img src="assets/characters.gif" alt="The five emotion characters, animated: Sadness, Anger, Joy, Fear, Disgust (カナシミ・イカリ・ヨロコビ・ビビリ・ムカムカ)" width="100%">
 </p>
 
@@ -15,6 +19,8 @@
 ## 日本語
 
 ### なぜ作ったか
+
+きっかけは、身近な友だちでした。気持ちが落ち込みやすく、毎日気にかけていた友だちが、「ChatGPTの返事は、心に響かない」と言ったのです。
 
 いまのChatGPTのようなAIは、何を相談しても**いつも「ひとつの色」**で答えます。でも、人の気持ちは一色ではありません。うれしい自分、怖がる自分、怒っている自分が、同時にいます。
 
@@ -86,6 +92,8 @@ FastAPI（バックエンド）· React + Vite（フロントエンド）· Gemi
 ## English
 
 ### Why I made it
+
+It started with a friend. They easily feel low, and I worried about them every day. They told me: “ChatGPT’s answers don’t reach my heart.”
 
 Today's chatbots, ChatGPT included, tend to answer in **one colour**: the same single voice whatever you bring. But a person's feelings are not one colour. Part of you is happy, part afraid, part angry, all at once.
 
