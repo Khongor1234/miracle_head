@@ -46,6 +46,26 @@ flowchart LR
 
 「死にたい」「自殺」「消えたい」などの言葉が含まれると、危機対応用のプロンプトに切り替わります。返答は、まず気持ちを受け止め、今すぐ危険がないかを尋ね、緊急窓口・地域の相談窓口・信頼できる人への連絡をすすめるように指示されています。
 
+### 実験：カウンセリングとして役に立つか（2026年6月）
+
+最終発表（2026年6月）で行った実験です。
+
+- **評価の方法** — カウンセリングの対話ログを評価する LLM（電気通信大学 稲葉研究室の [KokoroChat](https://github.com/UEC-InabaLab/KokoroChat) 用モデル）を使いました。KokoroChat は日本最大規模のカウンセリング対話データ（6,589件）で、20項目を0〜5点で評価し、合計（100点満点）を最終評価とします。
+- **予備実験** — 実際の対話ログ1,000件をランダムに選んで評価しました。相談者本人の評価は平均 63.13、評価用LLMは平均 67.15で、**評価用LLMのほうが高めに出る傾向**がありました。
+- **結果** — Miracle Head で17件の対話（1件あたり約10往復）を実行した評価の平均は **50.12** でした。評価の高い対話もありましたが、元の対話ログの平均を下回るものが多く、**人間のカウンセラーの対話には届いていません**。
+- **使ったモデル** — Gemma 4 31B IT（4bit、`mlx-community/gemma-4-31b-it-4bit`）、GPU は NVIDIA RTX A6000。公開デモは Gemini を使っています。
+
+数字では届かなかった一方、使ってみて分かったことがあります。
+
+- 自分の気持ちに近い感情のエージェントの返答が、選ばれやすい。
+- 自分では思いつかない提案が出ることがある。
+- 人と違って感情的に話せるので、本音を出しやすい。
+- 感情ごとに「共感が多い」「提案が多い」などの傾向の違いがある。感情が偏ったときは、ほかの感情を出させようとする。
+
+なお、ラウンド数を2にしたのは、議論として最低限必要で、3回以上だと回答までの時間が長すぎるためです。また、感情の数は、心理学の基本6感情のうち、驚きを感情でなく反応とする見方があるため、5つにしています。
+
+**これからの課題：** 実際のユーザーに使ってもらった評価、感情ごとのコメント履歴を見られるようにした効果の調査、長い対話、ほかのモデルでの比較。
+
 ### 使われている技術
 
 FastAPI（バックエンド）· React + Vite（フロントエンド）· Gemini API（またはローカルのOpenAI互換API）· Supabase（会話の保存）· Vercel（公開）。日本語と英語を画面右上で切り替えられます。
@@ -86,6 +106,26 @@ flowchart LR
 ### Safety
 
 Messages containing crisis wording such as `死にたい`, `自殺` or `消えたい` switch to a safety prompt. The reply is instructed to acknowledge the person's feelings, ask whether they are in immediate danger, and encourage contacting emergency or local crisis support, or a trusted person.
+
+### Experiment: is it useful as counseling? (June 2026)
+
+This is the experiment from my final presentation (June 2026).
+
+- **How it was scored** — with an LLM that rates counseling dialogue logs (a model built on [KokoroChat](https://github.com/UEC-InabaLab/KokoroChat) at the Inaba Lab, The University of Electro-Communications). KokoroChat is the largest Japanese counseling-dialogue dataset (6,589 dialogues); 20 items are rated 0–5 and the total (out of 100) is the final score.
+- **Preliminary check** — I scored 1,000 randomly chosen real dialogues. The clients' own ratings averaged 63.13 and the scoring LLM averaged 67.15, so **the scoring LLM tends to be more generous**.
+- **Result** — 17 Miracle Head dialogues (about 10 turns each) averaged **50.12**. Some scored high, but many fell below the average of the original logs, so **it did not reach the level of human counselors' dialogues**.
+- **Model used** — Gemma 4 31B IT (4-bit, `mlx-community/gemma-4-31b-it-4bit`) on an NVIDIA RTX A6000. The public demo uses Gemini.
+
+The score fell short, but using it taught me some things:
+
+- The reply from the emotion closest to my own feeling tended to be chosen.
+- It sometimes offered suggestions I would not have thought of.
+- Unlike with a person, I could speak emotionally and let my real feelings out.
+- Each emotion has its own tendency (more empathy, more suggestions). When the mix leaned to one emotion, the system tried to bring out another.
+
+Why two rounds: a debate needs at least two, and more than two makes the reply too slow. Why five emotions: they follow the basic emotions from psychology; surprise is sometimes seen as a reaction rather than an emotion, which leaves five.
+
+**Next:** evaluation with real users, the effect of showing each emotion's comment history, longer dialogues, and other models.
 
 ### Built with
 
