@@ -1,4 +1,9 @@
-# Counseling Dialogue
+# Counseling Dialogue (Miracle Head)
+
+> **日本語:** 5つの感情エージェント（ヨロコビ・カナシミ・イカリ・ビビリ・ムカムカ）が相談者への返答案をそれぞれ書き、互いの案を読んで修正し、相互採点で最良の1つを選ぶ相談対話AIの試作です。危機的な言葉には安全プロンプトで対応します。支援的なロールプレイの試作であり、臨床用ツールではありません。FastAPI + React + Gemini API / ローカルのOpenAI互換API。
+
+> **English:** A counseling-dialogue prototype. Five emotion agents (Joy, Sadness, Anger, Fear, Disgust) each draft a reply, revise it after reading the others, then score each other's drafts to pick one. Crisis wording switches to a safety prompt. Solo project; see the portfolio: https://khongor-portfolio.vercel.app/
+
 
 A counseling dialogue prototype powered by Gemini or a local OpenAI-compatible API. The visible chat is a client/counselor conversation. Behind each counselor response, five internal Inside Out-style agents propose replies, revise them after seeing the other agents, then score the revised replies to select one counselor response for the client.
 
