@@ -3,6 +3,10 @@
 **[日本語](#日本語) | [English](#english) | [Technical reference](#technical-reference)**
 
 <p align="center">
+  <img src="assets/characters.gif" alt="The five emotion characters, animated: Sadness, Anger, Joy, Fear, Disgust (カナシミ・イカリ・ヨロコビ・ビビリ・ムカムカ)" width="100%">
+</p>
+
+<p align="center">
   <img src="assets/screenshot-home-en.jpg" alt="Miracle Head home page (English)" width="48%">
   <img src="assets/screenshot-home-ja.jpg" alt="Miracle Head ホーム画面（日本語）" width="48%">
 </p>
