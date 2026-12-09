@@ -1,23 +1,102 @@
-# Counseling Dialogue (Miracle Head)
+# Miracle Head — AI emotional counseling / AI感情カウンセリング
 
-> **日本語:** 5つの感情エージェント（ヨロコビ・カナシミ・イカリ・ビビリ・ムカムカ）が相談者への返答案をそれぞれ書き、互いの案を読んで修正し、相互採点で最良の1つを選ぶ相談対話AIの試作です。危機的な言葉には安全プロンプトで対応します。支援的なロールプレイの試作であり、臨床用ツールではありません。FastAPI + React + Gemini API / ローカルのOpenAI互換API。
+**[日本語](#日本語) | [English](#english) | [Technical reference](#technical-reference)**
 
-> **English:** A counseling-dialogue prototype. Five emotion agents (Joy, Sadness, Anger, Fear, Disgust) each draft a reply, revise it after reading the others, then score each other's drafts to pick one. Crisis wording switches to a safety prompt. Solo project; see the portfolio: https://khongor-portfolio.vercel.app/
+<p align="center">
+  <img src="assets/screenshot-home-en.jpg" alt="Miracle Head home page (English)" width="48%">
+  <img src="assets/screenshot-home-ja.jpg" alt="Miracle Head ホーム画面（日本語）" width="48%">
+</p>
 
+> **Try it / 試す:** https://miracle-head.vercel.app/ — a prototype; please do not enter personal or confidential information. 試作のため、個人情報や機密情報は入力しないでください。
+>
+> This is a supportive role-play prototype, **not** a medical or clinical tool. 支援的なロールプレイの試作であり、医療・臨床用のツールではありません。
 
-A counseling dialogue prototype powered by Gemini or a local OpenAI-compatible API. The visible chat is a client/counselor conversation. Behind each counselor response, five internal Inside Out-style agents propose replies, revise them after seeing the other agents, then score the revised replies to select one counselor response for the client.
+---
 
-This is a supportive role-play prototype, not a licensed clinical tool.
+## 日本語
 
-## How It Works
+### どんなアプリ？
 
-1. The client sends a message in the chat UI.
-2. Five internal agents generate Japanese counselor reply candidates: Disgust, Fear, Joy, Sadness, and Anger.
-3. The five agents run a second round that reflects on the other agents' first-round replies.
-4. Each agent scores the other four second-round replies.
-5. The visible conversation and the internal agent review are stored locally as JSON.
+悩みを書くと、**5つの感情キャラクター**（ヨロコビ・カナシミ・イカリ・ビビリ・ムカムカ）が一緒に考え、**チームで選んだ1つの返答**を返してくれる相談AIです。1人のAIの意見ではなく、5つの視点を通した答えが届きます。
 
-## LLM Configuration
+<img src="assets/screenshot-reply.jpg" alt="返答画面: 右側に5つの感情が議論し採点する様子" width="100%">
+
+画面の右側の「Thinking Process」では、返答がどう選ばれたかを見られます。
+
+### 返答ができるまで（3ステップ）
+
+```mermaid
+flowchart LR
+    A["あなたのメッセージ"] --> B["① 下書き<br>5つの感情が<br>それぞれ返答案を書く"]
+    B --> C["② 相互採点<br>他の案を読んで修正し、<br>お互いに点数をつける"]
+    C --> D["③ 1つの返答<br>いちばん信頼された案を<br>あなたに返す"]
+```
+
+1. **下書き** — 5つの感情が、それぞれの立場で返答案を書きます。
+2. **相互採点** — 互いの案を読んで直し、他の4人の案に点数をつけます（全部で20件の評価）。
+3. **1つの返答** — 点数が最も高かった案を、あなたへの返答として表示します。「Why this reply?」から、選ばれた理由と点数を確認できます。
+
+### 安全面
+
+「死にたい」「自殺」「消えたい」などの言葉が含まれると、危機対応用のプロンプトに切り替わります。返答は、まず気持ちを受け止め、今すぐ危険がないかを尋ね、緊急窓口・地域の相談窓口・信頼できる人への連絡をすすめるように指示されています。
+
+### 使われている技術
+
+FastAPI（バックエンド）· React + Vite（フロントエンド）· Gemini API（またはローカルのOpenAI互換API）· Supabase（会話の保存）· Vercel（公開）。日本語と英語を画面右上で切り替えられます。
+
+起動方法は下の [Technical reference](#technical-reference) を見てください。
+
+---
+
+## English
+
+### What is it?
+
+You write what is on your mind, and **five emotion characters** — Joy, Sadness, Anger, Fear and Disgust — think it through together and give you **one reply the whole team chose**. Instead of one AI's opinion, you get an answer shaped by five points of view.
+
+<img src="assets/screenshot-reply.jpg" alt="Reply screen: the five emotions discussing and scoring on the right" width="100%">
+
+The "Thinking Process" panel on the right shows how the reply was chosen.
+
+### How a reply is made (3 steps)
+
+```mermaid
+flowchart LR
+    A["Your message"] --> B["1. Drafts<br>Each of the five emotions<br>writes a reply"]
+    B --> C["2. Peer scores<br>They read, revise and<br>score each other's replies"]
+    C --> D["3. One reply<br>The reply the team trusts<br>most comes to you"]
+```
+
+1. **Drafts** — each emotion writes a reply from its own point of view.
+2. **Peer scores** — they read and revise each other's drafts, then each scores the other four (20 reviews in total).
+3. **One reply** — the highest-scoring draft is shown as the answer. "Why this reply?" shows the scores behind the choice.
+
+### Safety
+
+Messages containing crisis wording such as `死にたい`, `自殺` or `消えたい` switch to a safety prompt. The reply is instructed to acknowledge the person's feelings, ask whether they are in immediate danger, and encourage contacting emergency or local crisis support, or a trusted person.
+
+### Built with
+
+FastAPI (backend) · React + Vite (frontend) · Gemini API, or a local OpenAI-compatible API · Supabase (storing conversations) · Vercel (hosting). The 日本語 / EN switch is at the top right of the app.
+
+To run it yourself, see the [Technical reference](#technical-reference) below.
+
+---
+
+## Technical reference
+
+### Quick start
+
+```bash
+cp .env.example .env     # then put your own GEMINI_API_KEY in .env
+uv sync
+cd frontend && npm install && cd ..
+make start               # backend :8001, frontend :5173
+```
+
+Open `http://localhost:5173`. Stop with `make stop` (it kills processes named `backend.main` and `vite`, so close other Vite servers first).
+
+### LLM Configuration
 
 Create a `.env` file in the project root:
 
@@ -34,28 +113,7 @@ The frontend model field controls which backend is used. Model names starting wi
 
 The frontend never asks for or stores API keys.
 
-## Setup
-
-```bash
-uv sync
-cd frontend && npm install
-```
-
-## Run
-
-```bash
-make start
-```
-
-Open `http://localhost:5173`.
-
-Stop both services:
-
-```bash
-make stop
-```
-
-## Linux Server Storage
+### Linux Server Storage
 
 For persistent JSON storage on a Linux server, point the backend at server-owned directories:
 
@@ -96,7 +154,7 @@ Example backend command:
 uv run uvicorn backend.main:app --host 0.0.0.0 --port 8001
 ```
 
-## Configuration
+### Configuration
 
 `config.json`:
 
@@ -106,7 +164,7 @@ uv run uvicorn backend.main:app --host 0.0.0.0 --port 8001
 }
 ```
 
-## Deploy to Vercel + Supabase
+### Deploy to Vercel + Supabase
 
 The frontend and the backend are two Vercel projects from this one repository.
 Vercel functions have no persistent disk, so the backend stores conversations in Supabase
@@ -141,7 +199,7 @@ select dialogue_file_number, data->'dialogue' as dialogue
 from conversations order by dialogue_file_number;
 ```
 
-## Backend API
+### Backend API
 
 Every request needs the `X-App-Password` header when `APP_PASSWORD` is set.
 
@@ -158,6 +216,7 @@ localStorage. Each visitor lists, opens and deletes only the conversations creat
 | `DELETE` | `/api/conversations/{id}` | Delete a saved session |
 | `POST` | `/api/conversations/{id}/messages` | Add a client message and generate counselor response |
 
-## Safety
+## License and credits
 
-Messages containing terms such as `死にたい`, `自殺`, or `消えたい` trigger a crisis-safety prompt path. The generated response is instructed to validate the client, ask about immediate danger, and encourage contacting emergency/local crisis support or a trusted person.
+MIT License. The license notice of the open-source code base this project started from (© 2026 Sajal Sharma) is kept in [LICENSE](LICENSE).
+Counseling prototype by Gombo Khongor — see the [portfolio](https://khongor-portfolio.vercel.app/).
