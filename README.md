@@ -5,7 +5,7 @@
 **[日本語](#日本語) | [English](#english) | [Technical reference](#technical-reference)**
 
 <p align="center">
-  <img src="assets/story.gif" alt="Why I made it: a friend who easily feels low said ChatGPT's answers did not reach their heart, so I built an AI where five emotions talk it through / 友だちが「ChatGPTは心に響かない」と言ったので、5つの感情が話し合うAIを作った" width="70%">
+  <img src="assets/story-1280.gif" alt="Why I made it: a friend who easily feels low said ChatGPT's answers did not reach their heart, so I built an AI where five emotions talk it through / 友だちが「ChatGPTは心に響かない」と言ったので、5つの感情が話し合うAIを作った" width="70%">
 </p>
 
 <p align="center">
