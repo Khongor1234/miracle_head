@@ -6,11 +6,6 @@
   <img src="assets/characters.gif" alt="The five emotion characters, animated: Sadness, Anger, Joy, Fear, Disgust (カナシミ・イカリ・ヨロコビ・ビビリ・ムカムカ)" width="100%">
 </p>
 
-<p align="center">
-  <img src="assets/screenshot-home-en.jpg" alt="Miracle Head home page (English)" width="48%">
-  <img src="assets/screenshot-home-ja.jpg" alt="Miracle Head ホーム画面（日本語）" width="48%">
-</p>
-
 > **Try it / 試す:** https://miracle-head.vercel.app/ — a prototype; please do not enter personal or confidential information. 試作のため、個人情報や機密情報は入力しないでください。
 >
 > This is a supportive role-play prototype, **not** a medical or clinical tool. 支援的なロールプレイの試作であり、医療・臨床用のツールではありません。
