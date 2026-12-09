@@ -55,7 +55,7 @@ flowchart LR
 最終発表（2026年6月）で行った実験です。
 
 - **評価の方法** — カウンセリングの対話ログを評価する LLM（電気通信大学 稲葉研究室の [KokoroChat](https://github.com/UEC-InabaLab/KokoroChat) 用モデル）を使いました。KokoroChat は日本最大規模のカウンセリング対話データ（6,589件）で、20項目を0〜5点で評価し、合計（100点満点）を最終評価とします。
-- **予備実験** — 実際の対話ログ1,000件をランダムに選んで評価しました。相談者本人の評価は平均 63.13、評価用LLMは平均 67.15で、**評価用LLMのほうが高めに出る傾向**がありました。
+- **予備実験** — 実際の対話ログ1,000件をランダムに選んで評価しました。相談者本人の評価は平均 63.13、評価用LLMは平均 67.15で、**評価用LLMのほうが高めに出る傾向**がありました。また、評価用LLMの点は60点前後と100点付近に偏って集まっていました。
 - **結果** — Miracle Head で17件の対話（1件あたり約10往復）を実行した評価の平均は **50.12** でした。評価の高い対話もありましたが、元の対話ログの平均を下回るものが多く、**人間のカウンセラーの対話には届いていません**。
 - **使ったモデル** — Gemma 4 31B IT（4bit、`mlx-community/gemma-4-31b-it-4bit`）、GPU は NVIDIA RTX A6000。公開デモは Gemini を使っています。
 
@@ -116,7 +116,7 @@ Messages containing crisis wording such as `死にたい`, `自殺` or `消え�
 This is the experiment from my final presentation (June 2026).
 
 - **How it was scored** — with an LLM that rates counseling dialogue logs (a model built on [KokoroChat](https://github.com/UEC-InabaLab/KokoroChat) at the Inaba Lab, The University of Electro-Communications). KokoroChat is the largest Japanese counseling-dialogue dataset (6,589 dialogues); 20 items are rated 0–5 and the total (out of 100) is the final score.
-- **Preliminary check** — I scored 1,000 randomly chosen real dialogues. The clients' own ratings averaged 63.13 and the scoring LLM averaged 67.15, so **the scoring LLM tends to be more generous**.
+- **Preliminary check** — I scored 1,000 randomly chosen real dialogues. The clients' own ratings averaged 63.13 and the scoring LLM averaged 67.15, so **the scoring LLM tends to be more generous**. Its scores were also skewed, clustering around 60 and near 100.
 - **Result** — 17 Miracle Head dialogues (about 10 turns each) averaged **50.12**. Some scored high, but many fell below the average of the original logs, so **it did not reach the level of human counselors' dialogues**.
 - **Model used** — Gemma 4 31B IT (4-bit, `mlx-community/gemma-4-31b-it-4bit`) on an NVIDIA RTX A6000. The public demo uses Gemini.
 
