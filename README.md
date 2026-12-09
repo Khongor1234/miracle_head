@@ -59,6 +59,16 @@ flowchart LR
 - **結果** — Miracle Head で17件の対話（1件あたり約10往復）を実行した評価の平均は **50.12** でした。評価の高い対話もありましたが、元の対話ログの平均を下回るものが多く、**人間のカウンセラーの対話には届いていません**。
 - **使ったモデル** — Gemma 4 31B IT（4bit、`mlx-community/gemma-4-31b-it-4bit`）、GPU は NVIDIA RTX A6000。公開デモは Gemini を使っています。
 
+<p align="center">
+  <img src="assets/experiment-preliminary.jpg" alt="予備実験：クライアントの評価（左、平均63.13）と評価用LLMの評価（右、平均67.15）のヒストグラム" width="80%"><br>
+  <sub>予備実験（1,000件）：左は相談者本人の評価（平均 63.13）、右は評価用LLMの評価（平均 67.15）。最終発表の資料より。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/experiment-result.jpg" alt="Miracle Head の17対話の評価用LLMスコアのヒストグラム、平均50.12" width="60%"><br>
+  <sub>Miracle Head の17対話の評価（平均 50.12）。最終発表の資料より。</sub>
+</p>
+
 数字では届かなかった一方、使ってみて分かったことがあります。
 
 - 自分の気持ちに近い感情のエージェントの返答が、選ばれやすい。
@@ -119,6 +129,16 @@ This is the experiment from my final presentation (June 2026).
 - **Preliminary check** — I scored 1,000 randomly chosen real dialogues. The clients' own ratings averaged 63.13 and the scoring LLM averaged 67.15, so **the scoring LLM tends to be more generous**. Its scores were also skewed, clustering around 60 and near 100.
 - **Result** — 17 Miracle Head dialogues (about 10 turns each) averaged **50.12**. Some scored high, but many fell below the average of the original logs, so **it did not reach the level of human counselors' dialogues**.
 - **Model used** — Gemma 4 31B IT (4-bit, `mlx-community/gemma-4-31b-it-4bit`) on an NVIDIA RTX A6000. The public demo uses Gemini.
+
+<p align="center">
+  <img src="assets/experiment-preliminary.jpg" alt="Preliminary check: histograms of client ratings (left, mean 63.13) and scoring-LLM ratings (right, mean 67.15)" width="80%"><br>
+  <sub>Preliminary check (1,000 dialogues): client ratings on the left (mean 63.13), scoring-LLM ratings on the right (mean 67.15). From the final presentation slides.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/experiment-result.jpg" alt="Histogram of scoring-LLM scores for the 17 Miracle Head dialogues, mean 50.12" width="60%"><br>
+  <sub>Scores of the 17 Miracle Head dialogues (mean 50.12). From the final presentation slides.</sub>
+</p>
 
 The score fell short, but using it taught me some things:
 
