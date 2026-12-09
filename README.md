@@ -15,6 +15,12 @@
 
 ## 日本語
 
+### なぜ作ったか
+
+いまのChatGPTのようなAIは、何を相談しても**いつも「ひとつの色」**で答えます。でも、人の気持ちは一色ではありません。うれしい自分、怖がる自分、怒っている自分が、同時にいます。
+
+「相談するなら、1人のAIより**たくさんのエージェント**がいたほうがいいのでは？」——この考えから生まれたのが Miracle Head です。映画『インサイド・ヘッド』のように、5つの感情にそれぞれ1人のエージェントを割り当て、話し合って1つの答えを出してもらいます。
+
 ### どんなアプリ？
 
 悩みを書くと、**5つの感情キャラクター**（ヨロコビ・カナシミ・イカリ・ビビリ・ムカムカ）が一緒に考え、**チームで選んだ1つの返答**を返してくれる相談AIです。1人のAIの意見ではなく、5つの視点を通した答えが届きます。
@@ -49,6 +55,12 @@ FastAPI（バックエンド）· React + Vite（フロントエンド）· Gemi
 ---
 
 ## English
+
+### Why I made it
+
+Today's chatbots, ChatGPT included, tend to answer in **one colour**: the same single voice whatever you bring. But a person's feelings are not one colour. Part of you is happy, part afraid, part angry, all at once.
+
+So I asked: for counseling, wouldn't **several agents** be better than one? That idea became Miracle Head. Like in *Inside Out*, each of five emotions gets its own agent, and they talk it through to one answer.
 
 ### What is it?
 
